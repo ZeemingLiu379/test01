@@ -1,0 +1,504 @@
+import React, { useMemo, useState } from "react";
+import { motion } from "framer-motion";
+import {
+  Instagram,
+  Mail,
+  Globe,
+  Sparkles,
+  Brush,
+  BookOpen,
+  Image as ImageIcon,
+  ExternalLink,
+  ArrowRight,
+  Copy,
+  Check,
+} from "lucide-react";
+
+// Single-file, production-ready, clean portfolio landing page.
+// Styling: Tailwind CSS (available by default in the preview).
+// Replace placeholders (name, bio, links, images, projects) with your real info.
+
+const cx = (...classes) => classes.filter(Boolean).join(" ");
+
+const Section = ({ id, title, subtitle, children }) => (
+  <section id={id} className="scroll-mt-24">
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mb-8">
+        <p className="text-sm font-medium tracking-wide text-zinc-500">{subtitle}</p>
+        <h2 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">{title}</h2>
+      </div>
+      {children}
+    </div>
+  </section>
+);
+
+const Badge = ({ children }) => (
+  <span className="inline-flex items-center rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-700 shadow-sm">
+    {children}
+  </span>
+);
+
+const Card = ({ className, children }) => (
+  <div
+    className={cx(
+      "rounded-2xl border border-zinc-200 bg-white/80 shadow-sm backdrop-blur",
+      "transition hover:shadow-md",
+      className
+    )}
+  >
+    {children}
+  </div>
+);
+
+const Button = ({ as: As = "button", className, children, ...props }) => (
+  <As
+    className={cx(
+      "inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-semibold",
+      "border border-zinc-200 bg-zinc-900 text-white shadow-sm",
+      "hover:bg-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-400 focus:ring-offset-2",
+      "transition",
+      className
+    )}
+    {...props}
+  >
+    {children}
+  </As>
+);
+
+const GhostButton = ({ as: As = "button", className, children, ...props }) => (
+  <As
+    className={cx(
+      "inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-semibold",
+      "border border-zinc-200 bg-white text-zinc-900 shadow-sm",
+      "hover:bg-zinc-50 focus:outline-none focus:ring-2 focus:ring-zinc-300 focus:ring-offset-2",
+      "transition",
+      className
+    )}
+    {...props}
+  >
+    {children}
+  </As>
+);
+
+const NavLink = ({ href, children }) => (
+  <a
+    href={href}
+    className="text-sm font-medium text-zinc-600 hover:text-zinc-900 transition"
+  >
+    {children}
+  </a>
+);
+
+const PlaceholderImage = ({ label }) => (
+  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50">
+    <div className="absolute inset-0 grid place-items-center">
+      <div className="flex items-center gap-2 text-zinc-500">
+        <ImageIcon className="h-5 w-5" />
+        <span className="text-sm">{label}</span>
+      </div>
+    </div>
+  </div>
+);
+
+const projectsSeed = [
+  {
+    title: "Bloom 系列｜水彩時尚人像",
+    tag: "Portrait / Editorial",
+    desc: "半寫實水彩質感，聚焦人物氛圍、邊緣控制與色塊節奏。",
+    link: "#contact",
+  },
+  {
+    title: "森林小學｜繪本跨頁",
+    tag: "Picture Book",
+    desc: "舞台式分層空間、弱透視，角色表演與敘事節奏。",
+    link: "#contact",
+  },
+  {
+    title: "商業插畫｜平面裝飾構圖",
+    tag: "Commercial Illustration",
+    desc: "高對比、圖案化、紋理疊加，適合海報/封面/品牌視覺。",
+    link: "#contact",
+  },
+  {
+    title: "水彩速寫｜20 分鐘結構",
+    tag: "Live / Sketch",
+    desc: "快速抓型與明暗，適合活動現場或內容產出。",
+    link: "#contact",
+  },
+];
+
+export default function PersonalSite() {
+  const [copied, setCopied] = useState(false);
+
+  const profile = useMemo(
+    () => ({
+      name: "Zack（子銘）",
+      title: "水彩人像｜商業插畫｜繪本創作者",
+      location: "Taipei, Taiwan",
+      email: "hello@yourdomain.com",
+      ig: "https://instagram.com/yourhandle",
+      portfolio: "https://your-portfolio-link.com",
+      tagline:
+        "半寫實的水彩質感 + 童趣敘事，做出既可愛又有美感的角色與畫面。",
+      intro:
+        "我專注在水彩肖像、童書插畫與商業插畫。風格介於寫實與可愛之間，擅長用乾淨的形、分層空間、以及水彩邊緣控制來建立氛圍。",
+      services: [
+        {
+          icon: <Brush className="h-5 w-5" />,
+          title: "客製水彩肖像",
+          desc: "半身/全身、情侶/家庭、寵物。適合禮物、紀念、收藏。",
+        },
+        {
+          icon: <BookOpen className="h-5 w-5" />,
+          title: "繪本插畫與角色設計",
+          desc: "角色表演、跨頁構圖、視覺節奏與一致性設定。",
+        },
+        {
+          icon: <Sparkles className="h-5 w-5" />,
+          title: "商業插畫",
+          desc: "封面、海報、品牌視覺、社群內容。可平面裝飾取向。",
+        },
+      ],
+      keywords: ["Watercolor-like", "Semi-realistic", "Cute + Real", "Editorial", "Picture book"],
+    }),
+    []
+  );
+
+  const onCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1200);
+    } catch {
+      // ignore
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-zinc-50 to-white text-zinc-900">
+      {/* Top nav */}
+      <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white/70 backdrop-blur">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="flex h-16 items-center justify-between">
+            <a href="#top" className="flex items-center gap-2 font-semibold tracking-tight">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-2xl border border-zinc-200 bg-white shadow-sm">
+                <Globe className="h-4 w-4" />
+              </span>
+              <span>{profile.name}</span>
+            </a>
+
+            <nav className="hidden items-center gap-6 sm:flex">
+              <NavLink href="#work">作品</NavLink>
+              <NavLink href="#services">服務</NavLink>
+              <NavLink href="#about">關於</NavLink>
+              <NavLink href="#contact">聯絡</NavLink>
+            </nav>
+
+            <div className="flex items-center gap-2">
+              <GhostButton
+                as="a"
+                href={profile.ig}
+                target="_blank"
+                rel="noreferrer"
+                className="hidden sm:inline-flex"
+              >
+                <Instagram className="h-4 w-4" />
+                IG
+                <ExternalLink className="h-4 w-4 opacity-70" />
+              </GhostButton>
+              <Button as="a" href="#contact">
+                委託合作 <ArrowRight className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <main id="top">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-10 py-14 sm:py-20 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-7">
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="flex flex-col gap-6"
+              >
+                <div className="flex flex-wrap gap-2">
+                  {profile.keywords.map((k) => (
+                    <Badge key={k}>{k}</Badge>
+                  ))}
+                </div>
+
+                <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">
+                  {profile.title}
+                </h1>
+                <p className="max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg">
+                  {profile.tagline}
+                </p>
+
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <Button as="a" href="#work">
+                    看作品 <ArrowRight className="h-4 w-4" />
+                  </Button>
+                  <GhostButton as="a" href={profile.portfolio} target="_blank" rel="noreferrer">
+                    完整作品集 <ExternalLink className="h-4 w-4" />
+                  </GhostButton>
+                  <GhostButton as="button" onClick={onCopyEmail}>
+                    {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                    {copied ? "已複製 Email" : "複製 Email"}
+                  </GhostButton>
+                </div>
+
+                <div className="text-sm text-zinc-500">
+                  <span className="font-medium text-zinc-700">{profile.location}</span>
+                  <span className="mx-2">•</span>
+                  <span>可接：遠端委託 / 台北面交（視案型）</span>
+                </div>
+              </motion.div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.05 }}
+              >
+                <Card className="p-4">
+                  <div className="grid gap-4">
+                    <PlaceholderImage label="放一張代表作（Hero image）" />
+                    <div className="grid gap-2">
+                      <div className="text-sm font-semibold text-zinc-900">目前可提供</div>
+                      <div className="grid gap-2 sm:grid-cols-3">
+                        <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-3">
+                          <div className="text-xs font-medium text-zinc-600">交付</div>
+                          <div className="mt-1 text-sm font-semibold">數位檔 / 原稿</div>
+                        </div>
+                        <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-3">
+                          <div className="text-xs font-medium text-zinc-600">用途</div>
+                          <div className="mt-1 text-sm font-semibold">個人 / 商用</div>
+                        </div>
+                        <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-3">
+                          <div className="text-xs font-medium text-zinc-600">風格</div>
+                          <div className="mt-1 text-sm font-semibold">淡彩水彩</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+
+        {/* Work */}
+        <div className="border-t border-zinc-200" />
+        <Section id="work" title="作品精選" subtitle="Selected Work">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {projectsSeed.map((p) => (
+              <Card key={p.title} className="p-4">
+                <div className="grid gap-4">
+                  <PlaceholderImage label="放作品縮圖" />
+                  <div className="grid gap-2">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="text-sm font-semibold text-zinc-900">{p.title}</div>
+                      <span className="rounded-full bg-zinc-100 px-2 py-1 text-[11px] font-medium text-zinc-600">
+                        {p.tag}
+                      </span>
+                    </div>
+                    <p className="text-sm leading-relaxed text-zinc-600">{p.desc}</p>
+                    <a
+                      href={p.link}
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 hover:underline"
+                    >
+                      想看更多 / 詢價 <ArrowRight className="h-4 w-4" />
+                    </a>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Button as="a" href="#contact">
+              直接跟我說你的需求 <Mail className="h-4 w-4" />
+            </Button>
+            <p className="text-sm text-zinc-500">
+              小提醒：把「用途（個人/商用）」、「尺寸」、「交期」、「參考風格」先寫好，溝通會快很多。
+            </p>
+          </div>
+        </Section>
+
+        {/* Services */}
+        <div className="border-t border-zinc-200" />
+        <Section id="services" title="服務內容" subtitle="Services">
+          <div className="grid gap-4 md:grid-cols-3">
+            {profile.services.map((s) => (
+              <Card key={s.title} className="p-5">
+                <div className="flex items-start gap-3">
+                  <div className="grid h-10 w-10 place-items-center rounded-2xl border border-zinc-200 bg-white shadow-sm">
+                    {s.icon}
+                  </div>
+                  <div className="grid gap-1">
+                    <div className="text-sm font-semibold text-zinc-900">{s.title}</div>
+                    <p className="text-sm leading-relaxed text-zinc-600">{s.desc}</p>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+
+          <div className="mt-8 grid gap-4 lg:grid-cols-2">
+            <Card className="p-5">
+              <div className="text-sm font-semibold">委託流程（建議）</div>
+              <ol className="mt-3 grid gap-2 text-sm text-zinc-600">
+                <li>
+                  <span className="font-semibold text-zinc-900">1)</span> 需求確認（用途/尺寸/交期/參考圖）
+                </li>
+                <li>
+                  <span className="font-semibold text-zinc-900">2)</span> 報價與排程（確認授權與交付格式）
+                </li>
+                <li>
+                  <span className="font-semibold text-zinc-900">3)</span> 草稿（1–2 次小修改）
+                </li>
+                <li>
+                  <span className="font-semibold text-zinc-900">4)</span> 完稿（色彩/細節）
+                </li>
+                <li>
+                  <span className="font-semibold text-zinc-900">5)</span> 交付（檔案/原稿寄送）
+                </li>
+              </ol>
+            </Card>
+
+            <Card className="p-5">
+              <div className="text-sm font-semibold">你可以先準備的資料</div>
+              <ul className="mt-3 grid gap-2 text-sm text-zinc-600">
+                <li>• 參考照片 3–6 張（清楚正面、光線一致）</li>
+                <li>• 想要的氛圍關鍵字（例：溫柔/清新/時尚/童趣）</li>
+                <li>• 是否需要背景、文字、或特定配色</li>
+                <li>• 成品用途：個人收藏 / 禮物 / 商業使用</li>
+              </ul>
+            </Card>
+          </div>
+        </Section>
+
+        {/* About */}
+        <div className="border-t border-zinc-200" />
+        <Section id="about" title="關於我" subtitle="About">
+          <div className="grid gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <Card className="p-6">
+                <div className="grid gap-3">
+                  <div className="text-sm font-semibold text-zinc-900">{profile.name}</div>
+                  <p className="text-sm leading-relaxed text-zinc-600">{profile.intro}</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <Badge>水彩邊緣控制</Badge>
+                    <Badge>角色表演</Badge>
+                    <Badge>分層空間</Badge>
+                    <Badge>乾淨造型</Badge>
+                    <Badge>可愛 × 寫實</Badge>
+                  </div>
+                </div>
+              </Card>
+            </div>
+            <div className="lg:col-span-5">
+              <Card className="p-4">
+                <div className="grid gap-4">
+                  <PlaceholderImage label="放一張你的照片或工作照（可選）" />
+                  <div className="text-sm text-zinc-600">
+                    <div className="font-semibold text-zinc-900">網站小技巧</div>
+                    <ul className="mt-2 grid gap-2">
+                      <li>• 作品只放 9–12 張「最強」的，寧少勿濫。</li>
+                      <li>• 每張圖加一句：用途/媒材/尺寸/年份。</li>
+                      <li>• 想接案：務必寫「服務內容」與「聯絡方式」。</li>
+                    </ul>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          </div>
+        </Section>
+
+        {/* Contact */}
+        <div className="border-t border-zinc-200" />
+        <Section id="contact" title="聯絡我" subtitle="Contact">
+          <div className="grid gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <Card className="p-6">
+                <div className="grid gap-4">
+                  <div>
+                    <div className="text-sm font-semibold">最快方式：Email</div>
+                    <p className="mt-1 text-sm text-zinc-600">
+                      我通常會在 24–48 小時內回覆（工作日）。
+                    </p>
+                  </div>
+
+                  <div className="flex flex-col gap-2 sm:flex-row">
+                    <Button as="a" href={`mailto:${profile.email}?subject=Commission%20Inquiry`}
+                    >
+                      <Mail className="h-4 w-4" />
+                      寄信詢價
+                    </Button>
+                    <GhostButton as="a" href={profile.ig} target="_blank" rel="noreferrer">
+                      <Instagram className="h-4 w-4" />
+                      IG 私訊
+                      <ExternalLink className="h-4 w-4 opacity-70" />
+                    </GhostButton>
+                  </div>
+
+                  <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-4">
+                    <div className="text-xs font-medium text-zinc-600">Email</div>
+                    <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
+                      <div className="text-sm font-semibold text-zinc-900">{profile.email}</div>
+                      <GhostButton as="button" onClick={onCopyEmail} className="px-3 py-1.5 text-xs rounded-xl">
+                        {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                        {copied ? "已複製" : "複製"}
+                      </GhostButton>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            <div className="lg:col-span-5">
+              <Card className="p-6">
+                <div className="grid gap-3">
+                  <div className="text-sm font-semibold">詢價模板（直接複製貼上）</div>
+                  <pre className="whitespace-pre-wrap rounded-2xl border border-zinc-200 bg-white p-4 text-xs leading-relaxed text-zinc-700">
+{`【用途】個人/商用（請擇一）
+【品項】肖像/繪本插畫/商業插畫
+【尺寸】例：A4 / 3000px / 15x15cm
+【交期】希望在 YYYY/MM/DD 前完成
+【風格參考】貼上連結或描述（例：淡彩水彩、半寫實、童趣）
+【內容】人物數量、是否需要背景/文字/Logo
+【交付】數位檔/原稿（寄送地區）`} 
+                  </pre>
+                </div>
+              </Card>
+            </div>
+          </div>
+        </Section>
+
+        <footer className="border-t border-zinc-200 py-10">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="text-sm text-zinc-500">© {new Date().getFullYear()} {profile.name}. All rights reserved.</div>
+              <div className="flex items-center gap-4">
+                <a href={profile.ig} target="_blank" rel="noreferrer" className="text-zinc-600 hover:text-zinc-900">
+                  <Instagram className="h-5 w-5" />
+                </a>
+                <a href={`mailto:${profile.email}`} className="text-zinc-600 hover:text-zinc-900">
+                  <Mail className="h-5 w-5" />
+                </a>
+                <a href={profile.portfolio} target="_blank" rel="noreferrer" className="text-zinc-600 hover:text-zinc-900">
+                  <ExternalLink className="h-5 w-5" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+  );
+}
